@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
 <style>
-:root{--ground:#EDF1F0;--ink:#12211F;--soft:#3C4E4B;--signal:#B0370A;--panel:#D3DDDA}
+:root{--ground:#EDF1F0;--ink:#12211F;--soft:#3C4E4B;--signal:#B0370A;--dark:#12211F;--pale:#EDF1F0;--hot:#FF8A57}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ground);color:var(--ink);font:400 18px/1.55 Archivo,'Helvetica Neue',Arial,sans-serif;overflow-x:hidden}
@@ -27,7 +27,7 @@ h2{font-size:clamp(28px,3.4vw,42px);line-height:1.1;font-weight:720;font-stretch
 h3{font-size:19px;font-weight:700}
 .wrap{max-width:1160px;margin:0 auto;padding-inline:24px}
 .skip{position:absolute;left:-9999px}
-.skip:focus{left:16px;top:16px;z-index:9;background:var(--ink);color:#fff;padding:12px 18px}
+.skip:focus{left:16px;top:16px;z-index:9;background:var(--ink);color:var(--ground);padding:12px 18px}
 header{position:sticky;top:0;z-index:5;background:var(--ground)}
 header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 32px;padding-block:12px}
 .name{font-size:20px;font-weight:700;text-decoration:none}
@@ -40,8 +40,8 @@ section[id],footer[id]{scroll-margin-top:72px}
 .hero .wrap{display:flex;flex-direction:column;gap:28px}
 .introrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px 48px}
 .introrow p{max-width:600px;font-size:20px;text-wrap:pretty}
-.button{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;border-radius:4px;transition:background .15s}
-.button:hover{background:var(--signal);color:#fff}
+.button{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;background:var(--ink);color:var(--ground);font-weight:600;text-decoration:none;border-radius:4px;transition:background .15s}
+.button:hover{background:var(--signal);color:var(--ground)}
 #flow{display:block;width:100%;height:clamp(270px,43vw,760px);margin-top:28px}
 .controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 48px;padding-top:18px}
 .dial{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
@@ -49,7 +49,7 @@ section[id],footer[id]{scroll-margin-top:72px}
 .dial input{width:220px;height:44px;margin:0;accent-color:var(--signal)}
 .dial output{min-width:40px;font-weight:700;font-variant-numeric:tabular-nums}
 .pause{min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:4px;background:none;color:inherit;font:600 16px Archivo,Arial,sans-serif;cursor:pointer}
-.pause:hover{background:var(--ink);color:#fff}
+.pause:hover{background:var(--ink);color:var(--ground)}
 .note{max-width:500px;font-size:16px;color:var(--soft)}
 
 .projects{padding-top:120px;display:flex;flex-direction:column;gap:112px}
@@ -63,8 +63,8 @@ section[id],footer[id]{scroll-margin-top:72px}
 .result{font-size:21px;font-weight:650;line-height:1.35;color:var(--signal)}
 .links{display:flex;flex-wrap:wrap;gap:4px 28px;font-weight:600}
 figure{margin:0}
-figure img{display:block;width:100%;height:auto;background:var(--panel)}
-figure canvas{display:block;width:100%;aspect-ratio:4/3;background:var(--ink)}
+figure img{display:block;width:100%;height:auto}
+figure canvas{display:block;width:100%;aspect-ratio:4/3;background:var(--dark)}
 figcaption{margin-top:8px;font-size:15px;color:var(--soft)}
 
 .block{padding-top:112px;display:flex;flex-direction:column;gap:40px}
@@ -75,12 +75,12 @@ figcaption{margin-top:8px;font-size:15px;color:var(--soft)}
 .small .meta{font-size:16px}
 .col p{margin-top:8px}
 
-footer{margin-top:128px;background:var(--ink);color:var(--ground)}
+footer{margin-top:128px;background:var(--dark);color:var(--pale)}
 footer .wrap{padding-block:88px;display:flex;flex-direction:column;gap:32px}
 footer h2{max-width:820px;font-size:clamp(32px,4.6vw,58px);line-height:1.06}
 footer .links{font-size:20px;gap:8px 36px}
-footer a:hover{color:#FF9C70}
-footer :focus-visible{outline-color:#FF9C70}
+footer a:hover{color:var(--hot)}
+footer :focus-visible{outline-color:var(--hot)}
 
 /* Only applied once the script is running, so nothing stays hidden if it fails. */
 .anim .rise{opacity:0;transform:translateY(28px)}
@@ -157,6 +157,20 @@ const link = (label, href) => {
   return a;
 };
 const safe = (u) => typeof u === 'string' && u.trim() !== '' && !/^\s*(javascript|data):/i.test(u);
+
+/* ---------- themes: choose one by name in projects.js ----------
+   ground = page, ink = text, soft = small text, signal = links and results,
+   dye = moving lines, dark/pale/hot/mist = the dark picture panels and footer */
+const THEMES = {
+  mist:  { ground: '#EDF1F0', ink: '#12211F', soft: '#3C4E4B', signal: '#B0370A', dye: '#C8430F', dark: '#12211F', pale: '#EDF1F0', hot: '#FF8A57', mist: '#A9BDB8' },
+  night: { ground: '#0E1719', ink: '#E8EFEE', soft: '#A8B8B6', signal: '#FF9A6B', dye: '#FF7A3D', dark: '#1B292C', pale: '#E8EFEE', hot: '#FF8A57', mist: '#8FA6A3' },
+  sky:   { ground: '#EAF1F8', ink: '#0F1D33', soft: '#3D4C63', signal: '#1149B8', dye: '#1F62E0', dark: '#0F1D33', pale: '#EAF1F8', hot: '#6FB1FF', mist: '#A3B4CC' },
+  leaf:  { ground: '#EEF3E9', ink: '#17261A', soft: '#435243', signal: '#1D6B34', dye: '#2C8F49', dark: '#17261A', pale: '#EEF3E9', hot: '#8BDC7F', mist: '#A9BCA6' },
+  plum:  { ground: '#F4EEF4', ink: '#28142C', soft: '#574259', signal: '#96206F', dye: '#BC2E8C', dark: '#28142C', pale: '#F4EEF4', hot: '#FF8FCB', mist: '#BFA9C2' }
+};
+const look = Object.assign({}, THEMES[String(P.theme || '').trim().toLowerCase()] || THEMES.mist);
+if (P.accent && window.CSS && CSS.supports('color', P.accent)) look.signal = look.dye = P.accent;
+for (const k in look) document.documentElement.style.setProperty('--' + k, look[k]);
 
 /* ---------- content ---------- */
 $('name').textContent = P.name;
@@ -244,7 +258,7 @@ if (!rm.matches && 'IntersectionObserver' in window) {
 }
 
 /* ---------- scenes: each draws itself for a given time ---------- */
-const INK = '#12211F', DYE = '#C8430F', PALE = '#EDF1F0', HOT = '#FF8A57', MIST = '#A9BDB8';
+const { ink: INK, dye: DYE, dark: DARK, pale: PALE, hot: HOT, mist: MIST } = look;
 const scenes = [];
 const addScene = (canvas, make) => {
   const s = { canvas, ctx: canvas.getContext('2d'), t: 0, w: 0, h: 0, visible: true, dirty: true };
@@ -358,7 +372,7 @@ const makers = {
         const a = 0.18 + 0.42 * (0.5 + 0.5 * Math.sin(t * 3 + i * Math.PI));
         c.strokeStyle = HOT; c.lineWidth = 0.07; c.beginPath(); c.moveTo(p[0] + nx * 0.07, p[1] + ny * 0.07); c.lineTo(p[0] + nx * (0.07 + a), p[1] + ny * (0.07 + a)); c.stroke();
       });
-      [14, 48, 62, 100, 130].forEach((i) => { const p = foil[i]; c.beginPath(); c.arc(p[0], p[1], 0.06, 0, 7); c.fillStyle = INK; c.fill(); c.lineWidth = 0.03; c.strokeStyle = HOT; c.stroke(); });
+      [14, 48, 62, 100, 130].forEach((i) => { const p = foil[i]; c.beginPath(); c.arc(p[0], p[1], 0.06, 0, 7); c.fillStyle = DARK; c.fill(); c.lineWidth = 0.03; c.strokeStyle = HOT; c.stroke(); });
       c.restore();
     };
   },

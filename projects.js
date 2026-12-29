@@ -27,6 +27,11 @@
 
 window.PORTFOLIO = {
 
+  // COLOURS. Pick one: "mist" (light), "night" (dark), "sky" (blue), "leaf" (green), "plum" (pink)
+  theme: "mist",
+  // Optional: your own highlight colour, such as "#1149B8". Leave "" to use the theme's colour.
+  accent: "",
+
   name: "Namrata Parvat",
   headline: "I build AI for problems with physics in them.",
   intro: "AI engineer with an MS (Research) in Applied Mechanics from IIT Delhi. I work on reinforcement learning, computer vision, and neural networks that respect the laws of physics.",
