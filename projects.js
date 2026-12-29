@@ -28,7 +28,7 @@
 window.PORTFOLIO = {
 
   // COLOURS. Pick one: "mist" (light), "night" (dark), "sky" (blue), "leaf" (green), "plum" (pink)
-  theme: "mist",
+  theme: "night", //theme: "mist",
   // Optional: your own highlight colour, such as "#1149B8". Leave "" to use the theme's colour.
   accent: "",
 
